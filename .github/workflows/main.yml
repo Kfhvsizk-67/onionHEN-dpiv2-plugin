@@ -1,0 +1,22 @@
+name: Build DPIv2 Plugin
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/ps5-payload-dev/sdk:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ELF
+        run: |
+          cmake -B build -DCMAKE_TOOLCHAIN_FILE=/opt/ps5-payload-sdk/toolchain/prospero.cmake
+          cmake --build build
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DPIV00001
+          path: build/DPIV00001.elf
