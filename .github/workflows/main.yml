@@ -12,21 +12,23 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Dependencies
+      - name: Install Tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-18 lld-18 cmake ninja-build python3-pyelftools unzip curl git
+          sudo apt-get install -y clang-18 lld-18 cmake ninja-build python3-pyelftools unzip gh git
           sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 100
           sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 100
           sudo update-alternatives --install /usr/bin/ld.lld ld.lld /usr/bin/lld-18 100
 
-      - name: Download PS5 Payload SDK
+      - name: Download SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl -L -o sdk.zip https://github.com
+          gh release download -R ps5-payload-dev/sdk -p "*.zip" -O sdk.zip
           sudo mkdir -p /opt/ps5-payload-sdk
           sudo unzip -q sdk.zip -d /opt/ps5-payload-sdk
 
-      - name: Build DPIv2 ELF
+      - name: Build ELF
         env:
           PS5_PAYLOAD_SDK: /opt/ps5-payload-sdk
         run: |
