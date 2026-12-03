@@ -25,8 +25,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download -R ps5-payload-dev/sdk -p "*.zip" -O sdk.zip
-          sudo mkdir -p /opt/ps5-payload-sdk
-          sudo unzip -q sdk.zip -d /opt/ps5-payload-sdk
+          sudo unzip -q sdk.zip -d /opt
 
       - name: Build ELF
         env:
